@@ -1,0 +1,25 @@
+# Qogita marketplace settings
+# Read by checkout, supplier payouts and Sally.
+
+commission:
+  default_rate: 0.08          # 8% on net order value
+  strategic_supplier_rate: 0.05
+  strategic_threshold_gmv_eur: 250000
+
+checkout:
+  minimum_order_value_eur: 1200
+  currency: EUR
+  vat_exempt_countries_b2b: true
+
+payment_terms:
+  new_buyer_prepaid_orders: 1
+  default_terms_days: 30
+  starting_credit_limit_eur: 15000
+
+payouts:
+  schedule: monthly           # first business day of the month
+  include_claims_deduction: true
+
+catalogue:
+  min_wholesale_discount_vs_rrp: 0.10
+  stock_staleness_hours: 168
