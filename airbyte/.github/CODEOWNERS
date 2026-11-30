@@ -1,0 +1,6 @@
+# Platform code now requires 2 approvals from @airbytehq/platform (branch protection updated)
+/airbyte-server/        @airbytehq/platform
+/airbyte-workers/       @airbytehq/platform
+/airbyte-config/        @airbytehq/platform
+/charts/                @airbytehq/sre
+/airbyte-webapp/        @airbytehq/frontend
