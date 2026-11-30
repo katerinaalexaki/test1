@@ -1,0 +1,13 @@
+[project]
+name = "airbyte-platform-dev"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[tool.uv]
+dev-dependencies = [
+  "pytest>=8.2",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "airbyte-cdk>=6.0",
+]
