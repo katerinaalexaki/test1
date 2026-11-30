@@ -1,0 +1,49 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: airbyte-cloud-prod
+  namespace: argocd
+spec:
+  project: airbyte-cloud
+  source:
+    repoURL: https://github.com/airbytehq/airbyte-cloud-deploy
+    targetRevision: release
+    path: charts/airbyte-cloud
+    helm:
+      valueFiles:
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: airbyte-prod
+  syncPolicy:
+    # Prod is promoted manually from the ArgoCD UI by #deployers (no more `make deploy ENV=prod`)
+    automated: null
+    syncOptions:
+      - CreateNamespace=false
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: airbyte-cloud
+  namespace: argocd
+spec:
+  syncWindows:
+    # Mon-Thu 08:00-17:00 PT: prod syncs allowed
+    - kind: allow
+      schedule: "0 8 * * 1-4"
+      duration: 9h
+      applications: ["airbyte-cloud-prod"]
+      timeZone: America/Los_Angeles
+    # Friday: NO prod deploys at all (previously allowed until 2pm PT)
+    - kind: deny
+      schedule: "0 0 * * 5"
+      duration: 24h
+      applications: ["airbyte-cloud-prod"]
+      timeZone: America/Los_Angeles
+      manualSync: false
+    # Holiday freeze extended: Dec 15 - Jan 5
+    - kind: deny
+      schedule: "0 0 15 12 *"
+      duration: 504h
+      applications: ["*"]
+      timeZone: America/Los_Angeles
