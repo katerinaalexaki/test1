@@ -1,0 +1,12 @@
+# DEPRECATED: production deploys now go through ArgoCD (see deploy/argocd).
+# This workflow only deploys to staging.
+name: deploy-staging
+on:
+  push:
+    branches: [main]
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make deploy ENV=staging
