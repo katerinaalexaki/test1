@@ -1,0 +1,27 @@
+# On-call configuration (incident.io) - replaces PagerDuty from Jan 6, 2027
+schedule:
+  name: platform-primary
+  timezone: America/Los_Angeles
+  rotation: weekly
+  handoff:
+    day: wednesday        # was Monday 10:00 PT on PagerDuty
+    time: "11:00"
+  layers:
+    - primary
+    - secondary
+stipend_usd_per_week: 350 # was 300
+
+severities:
+  SEV1:
+    description: Cloud down or data loss for multiple customers
+    ack_within_minutes: 15   # was 30
+    status_update_every_minutes: 20
+  SEV2:
+    description: Major feature broken or single enterprise customer blocked
+    ack_within_minutes: 60   # was 2h
+  SEV3:
+    description: Degraded, workaround exists
+    ack_within: next_business_day
+
+incident_channel_pattern: "#inc-{date}-{slug}"   # created automatically by incident.io
+postmortem_due_business_days: 3                   # was 5
